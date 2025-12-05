@@ -1,0 +1,12 @@
+first_name,last_name,company,website,linkedin_url,email
+John,Smith,Acme Corp,https://acme.com,https://linkedin.com/in/johnsmith,
+Sarah,Johnson,TechStart Inc,https://techstart.io,https://linkedin.com/in/sarahjohnson,sarah@techstart.io
+Michael,Williams,Growth Labs,https://growthlabs.co,,michael@growthlabs.co
+Emily,Brown,DataDrive,https://datadrive.com,https://linkedin.com/in/emilybrown,
+David,Jones,CloudScale,https://cloudscale.io,https://linkedin.com/in/davidjones,david@cloudscale.io
+Jessica,Davis,MarketPro,https://marketpro.com,,
+Robert,Miller,SalesForce Pro,https://salesforcepro.com,https://linkedin.com/in/robertmiller,
+Jennifer,Wilson,AI Solutions,https://aisolutions.tech,https://linkedin.com/in/jenniferwilson,jennifer@aisolutions.tech
+Christopher,Moore,FinTech Global,https://fintechglobal.com,,chris@fintechglobal.com
+Amanda,Taylor,HealthTech,https://healthtech.io,https://linkedin.com/in/amandataylor,
+

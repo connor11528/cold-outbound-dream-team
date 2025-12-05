@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0f172a"/>
+      <stop offset="100%" style="stop-color:#1e293b"/>
+    </linearGradient>
+    <linearGradient id="supervisorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="leadmagicGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0891b2"/>
+    </linearGradient>
+    <linearGradient id="instantlyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f97316"/>
+      <stop offset="100%" style="stop-color:#ea580c"/>
+    </linearGradient>
+    <linearGradient id="firecrawlGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef4444"/>
+      <stop offset="100%" style="stop-color:#dc2626"/>
+    </linearGradient>
+    <linearGradient id="oceanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#16a34a"/>
+    </linearGradient>
+    <linearGradient id="heyreachGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#2563eb"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="1400" height="900" fill="url(#bgGrad)"/>
+  
+  <!-- Grid Pattern -->
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.5" opacity="0.3"/>
+  </pattern>
+  <rect width="1400" height="900" fill="url(#grid)"/>
+  
+  <!-- Title -->
+  <text x="700" y="50" text-anchor="middle" fill="#f8fafc" font-size="32" font-weight="700">Cold Outbound Dream Team</text>
+  <text x="700" y="80" text-anchor="middle" fill="#94a3b8" font-size="16">Multi-Agent AI System for Lead Enrichment, Expansion &amp; Campaign Management</text>
+  
+  <!-- Input Box -->
+  <g transform="translate(100, 140)" filter="url(#shadow)">
+    <rect width="180" height="80" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <text x="90" y="35" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">📥 CSV Import</text>
+    <text x="90" y="55" text-anchor="middle" fill="#94a3b8" font-size="12">Lead Data Input</text>
+  </g>
+  
+  <!-- Output Box -->
+  <g transform="translate(1120, 140)" filter="url(#shadow)">
+    <rect width="180" height="80" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+    <text x="90" y="35" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">📤 Output</text>
+    <text x="90" y="55" text-anchor="middle" fill="#94a3b8" font-size="12">Enriched + Campaign</text>
+  </g>
+  
+  <!-- Supervisor Agent -->
+  <g transform="translate(550, 120)" filter="url(#shadow)">
+    <rect width="300" height="120" rx="16" fill="url(#supervisorGrad)"/>
+    <text x="150" y="35" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">🧠 Supervisor Agent</text>
+    <text x="150" y="60" text-anchor="middle" fill="#e9d5ff" font-size="14">GPT-5.1</text>
+    <text x="150" y="85" text-anchor="middle" fill="#e9d5ff" font-size="12">Analyzes data • Creates strategy</text>
+    <text x="150" y="105" text-anchor="middle" fill="#e9d5ff" font-size="12">Delegates tasks • Aggregates results</text>
+  </g>
+  
+  <!-- Agent Row - 5 Agents Centered -->
+  <!-- Total width needed: 5 agents * 200px + 4 gaps * 30px = 1000 + 120 = 1120px -->
+  <!-- Start position for centering: (1400 - 1120) / 2 = 140 -->
+  
+  <!-- LeadMagic Agent -->
+  <g transform="translate(140, 340)" filter="url(#shadow)">
+    <rect width="200" height="140" rx="16" fill="#0f172a" stroke="url(#leadmagicGrad)" stroke-width="3"/>
+    <rect width="200" height="40" rx="16" fill="url(#leadmagicGrad)"/>
+    <text x="100" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">📧 LeadMagic Agent</text>
+    <text x="100" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">GPT-4o-mini</text>
+    <text x="100" y="88" text-anchor="middle" fill="#67e8f9" font-size="10">✓ Email Finder</text>
+    <text x="100" y="105" text-anchor="middle" fill="#67e8f9" font-size="10">✓ Email Validation</text>
+    <text x="100" y="122" text-anchor="middle" fill="#67e8f9" font-size="10">✓ LinkedIn Enrichment</text>
+  </g>
+  
+  <!-- Lookalike Agent -->
+  <g transform="translate(370, 340)" filter="url(#shadow)">
+    <rect width="200" height="140" rx="16" fill="#0f172a" stroke="url(#oceanGrad)" stroke-width="3"/>
+    <rect width="200" height="40" rx="16" fill="url(#oceanGrad)"/>
+    <text x="100" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">🔍 Lookalike Agent</text>
+    <text x="100" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">GPT-4o-mini</text>
+    <text x="100" y="88" text-anchor="middle" fill="#86efac" font-size="10">✓ Similar Companies</text>
+    <text x="100" y="105" text-anchor="middle" fill="#86efac" font-size="10">✓ Similar People</text>
+    <text x="100" y="122" text-anchor="middle" fill="#86efac" font-size="10">✓ Audience Expansion</text>
+  </g>
+  
+  <!-- Instantly Agent -->
+  <g transform="translate(600, 340)" filter="url(#shadow)">
+    <rect width="200" height="140" rx="16" fill="#0f172a" stroke="url(#instantlyGrad)" stroke-width="3"/>
+    <rect width="200" height="40" rx="16" fill="url(#instantlyGrad)"/>
+    <text x="100" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">📬 Instantly Agent</text>
+    <text x="100" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">GPT-4o-mini</text>
+    <text x="100" y="88" text-anchor="middle" fill="#fdba74" font-size="10">✓ Email Campaigns</text>
+    <text x="100" y="105" text-anchor="middle" fill="#fdba74" font-size="10">✓ Lead Import</text>
+    <text x="100" y="122" text-anchor="middle" fill="#fdba74" font-size="10">✓ Sequence Automation</text>
+  </g>
+  
+  <!-- HeyReach Agent -->
+  <g transform="translate(830, 340)" filter="url(#shadow)">
+    <rect width="200" height="140" rx="16" fill="#0f172a" stroke="url(#heyreachGrad)" stroke-width="3"/>
+    <rect width="200" height="40" rx="16" fill="url(#heyreachGrad)"/>
+    <text x="100" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">💼 HeyReach Agent</text>
+    <text x="100" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">GPT-4o-mini</text>
+    <text x="100" y="88" text-anchor="middle" fill="#93c5fd" font-size="10">✓ LinkedIn Campaigns</text>
+    <text x="100" y="105" text-anchor="middle" fill="#93c5fd" font-size="10">✓ Connection Requests</text>
+    <text x="100" y="122" text-anchor="middle" fill="#93c5fd" font-size="10">✓ LinkedIn Messaging</text>
+  </g>
+  
+  <!-- Firecrawl Agent -->
+  <g transform="translate(1060, 340)" filter="url(#shadow)">
+    <rect width="200" height="140" rx="16" fill="#0f172a" stroke="url(#firecrawlGrad)" stroke-width="3"/>
+    <rect width="200" height="40" rx="16" fill="url(#firecrawlGrad)"/>
+    <text x="100" y="28" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">🔥 Firecrawl Agent</text>
+    <text x="100" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">GPT-4o-mini</text>
+    <text x="100" y="88" text-anchor="middle" fill="#fca5a5" font-size="10">✓ Website Scraping</text>
+    <text x="100" y="105" text-anchor="middle" fill="#fca5a5" font-size="10">✓ Data Extraction</text>
+    <text x="100" y="122" text-anchor="middle" fill="#fca5a5" font-size="10">✓ Company Research</text>
+  </g>
+  
+  <!-- API Row - 5 APIs Centered -->
+  <!-- LeadMagic API -->
+  <g transform="translate(150, 560)" filter="url(#shadow)">
+    <rect width="180" height="70" rx="10" fill="#164e63"/>
+    <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">LeadMagic API</text>
+    <text x="90" y="50" text-anchor="middle" fill="#a5f3fc" font-size="10">Lead Enrichment</text>
+  </g>
+  
+  <!-- Ocean.io API -->
+  <g transform="translate(380, 560)" filter="url(#shadow)">
+    <rect width="180" height="70" rx="10" fill="#166534"/>
+    <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Ocean.io API</text>
+    <text x="90" y="50" text-anchor="middle" fill="#bbf7d0" font-size="10">Lookalike Discovery</text>
+  </g>
+  
+  <!-- Instantly API -->
+  <g transform="translate(610, 560)" filter="url(#shadow)">
+    <rect width="180" height="70" rx="10" fill="#7c2d12"/>
+    <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Instantly API v2</text>
+    <text x="90" y="50" text-anchor="middle" fill="#fed7aa" font-size="10">Email Campaigns</text>
+  </g>
+  
+  <!-- HeyReach API -->
+  <g transform="translate(840, 560)" filter="url(#shadow)">
+    <rect width="180" height="70" rx="10" fill="#1e3a8a"/>
+    <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">HeyReach API</text>
+    <text x="90" y="50" text-anchor="middle" fill="#bfdbfe" font-size="10">LinkedIn Outbound</text>
+  </g>
+  
+  <!-- Firecrawl API -->
+  <g transform="translate(1070, 560)" filter="url(#shadow)">
+    <rect width="180" height="70" rx="10" fill="#7f1d1d"/>
+    <text x="90" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">Firecrawl API</text>
+    <text x="90" y="50" text-anchor="middle" fill="#fecaca" font-size="10">Web Scraping</text>
+  </g>
+  
+  <!-- Connection Lines -->
+  <!-- Input to Supervisor -->
+  <line x1="280" y1="180" x2="550" y2="180" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="8,4"/>
+  <polygon points="545,175 555,180 545,185" fill="#8b5cf6"/>
+  
+  <!-- Supervisor to Output -->
+  <line x1="850" y1="180" x2="1120" y2="180" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="8,4"/>
+  <polygon points="1115,175 1125,180 1115,185" fill="#8b5cf6"/>
+  
+  <!-- Supervisor to Agents (centered connections) -->
+  <line x1="640" y1="240" x2="240" y2="340" stroke="#8b5cf6" stroke-width="2"/>
+  <line x1="670" y1="240" x2="470" y2="340" stroke="#8b5cf6" stroke-width="2"/>
+  <line x1="700" y1="240" x2="700" y2="340" stroke="#8b5cf6" stroke-width="2"/>
+  <line x1="730" y1="240" x2="930" y2="340" stroke="#8b5cf6" stroke-width="2"/>
+  <line x1="760" y1="240" x2="1160" y2="340" stroke="#8b5cf6" stroke-width="2"/>
+  
+  <!-- Agents to APIs -->
+  <line x1="240" y1="480" x2="240" y2="560" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="470" y1="480" x2="470" y2="560" stroke="#22c55e" stroke-width="2"/>
+  <line x1="700" y1="480" x2="700" y2="560" stroke="#f97316" stroke-width="2"/>
+  <line x1="930" y1="480" x2="930" y2="560" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="1160" y1="480" x2="1160" y2="560" stroke="#ef4444" stroke-width="2"/>
+  
+  <!-- Framework Badge -->
+  <g transform="translate(580, 700)">
+    <rect width="240" height="50" rx="25" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <text x="120" y="32" text-anchor="middle" fill="#f8fafc" font-size="14">Powered by <tspan font-weight="700">CrewAI</tspan></text>
+  </g>
+  
+  <!-- Legend -->
+  <g transform="translate(50, 780)">
+    <text x="0" y="0" fill="#94a3b8" font-size="12">Legend:</text>
+    <circle cx="80" cy="-4" r="6" fill="#8b5cf6"/>
+    <text x="95" y="0" fill="#94a3b8" font-size="11">Orchestration</text>
+    <circle cx="200" cy="-4" r="6" fill="#06b6d4"/>
+    <text x="215" y="0" fill="#94a3b8" font-size="11">Enrichment</text>
+    <circle cx="310" cy="-4" r="6" fill="#22c55e"/>
+    <text x="325" y="0" fill="#94a3b8" font-size="11">Lookalike</text>
+    <circle cx="410" cy="-4" r="6" fill="#f97316"/>
+    <text x="425" y="0" fill="#94a3b8" font-size="11">Email</text>
+    <circle cx="480" cy="-4" r="6" fill="#3b82f6"/>
+    <text x="495" y="0" fill="#94a3b8" font-size="11">LinkedIn</text>
+    <circle cx="570" cy="-4" r="6" fill="#ef4444"/>
+    <text x="585" y="0" fill="#94a3b8" font-size="11">Research</text>
+  </g>
+  
+  <!-- Version Tag -->
+  <text x="1350" y="880" text-anchor="end" fill="#475569" font-size="11">v0.3.0</text>
+</svg>
