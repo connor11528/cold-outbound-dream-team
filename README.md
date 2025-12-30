@@ -18,8 +18,9 @@ Imagine hiring a dream team of specialists to handle your cold outbound operatio
 - **An Email Campaign Specialist** who manages your email sequences in Instantly
 - **A LinkedIn Outbound Specialist** who manages LinkedIn campaigns in HeyReach
 - **A Research Analyst** who gathers intelligence from company websites
+- **A Lead Intelligence Specialist** who qualifies leads, finds prospects, and generates email content (Octave)
 
-This project brings that dream team to life using AI agents. Drop in a CSV of leads, and watch as the agents work together to enrich your data, expand your audience, and prepare it for outreach.
+This project brings that dream team to life using AI agents. Drop in a CSV of leads, and watch as the agents work together to enrich your data, expand your audience, qualify against your ICP, and prepare it for outreach.
 
 ---
 
@@ -30,47 +31,52 @@ graph TB
     subgraph "🎯 Input"
         CSV[CSV Lead List]
     end
-    
+
     subgraph "🧠 Supervisor Layer"
         S[Supervisor Agent<br/>GPT-5.1<br/><i>Orchestrates the team</i>]
     end
-    
+
     subgraph "👥 Specialist Agents"
         LM[LeadMagic Agent<br/>GPT-4o-mini<br/><i>Email finding & validation</i>]
         LA[Lookalike Agent<br/>GPT-4o-mini<br/><i>Audience expansion</i>]
         IA[Instantly Agent<br/>GPT-4o-mini<br/><i>Email campaigns</i>]
         HR[HeyReach Agent<br/>GPT-4o-mini<br/><i>LinkedIn campaigns</i>]
         FC[Firecrawl Agent<br/>GPT-4o-mini<br/><i>Web intelligence</i>]
+        OA[Octave Agent<br/>GPT-4o-mini<br/><i>Lead intelligence & content</i>]
     end
-    
+
     subgraph "🔌 External APIs"
         LM_API[LeadMagic API<br/><i>Lead enrichment</i>]
         OC_API[Ocean.io API<br/><i>Lookalike discovery</i>]
         IA_API[Instantly API v2<br/><i>Email campaigns</i>]
         HR_API[HeyReach API<br/><i>LinkedIn outbound</i>]
         FC_API[Firecrawl API<br/><i>Web scraping</i>]
+        OA_API[Octave API v2<br/><i>Qualification & content</i>]
     end
-    
+
     subgraph "📤 Output"
         OUTPUT[Enriched Leads +<br/>Expanded Audience +<br/>Email & LinkedIn Ready]
     end
-    
+
     CSV --> S
     S --> |delegates| LM
     S --> |delegates| LA
     S --> |delegates| IA
     S --> |delegates| HR
     S --> |delegates| FC
+    S --> |delegates| OA
     LM --> |calls| LM_API
     LA --> |calls| OC_API
     IA --> |calls| IA_API
     HR --> |calls| HR_API
     FC --> |calls| FC_API
+    OA --> |calls| OA_API
     LM --> |reports| S
     LA --> |reports| S
     IA --> |reports| S
     HR --> |reports| S
     FC --> |reports| S
+    OA --> |reports| S
     S --> OUTPUT
 ```
 
@@ -109,6 +115,12 @@ graph TB
 - 🌐 **Website Scraping** - Extract content from company sites
 - 🗺️ **Site Mapping** - Discover all pages on a domain
 - 📋 **Structured Extraction** - Pull specific data points
+
+### Lead Intelligence & Content (via Octave) 🆕
+- 🎯 **Lead Qualification** - Score leads against your target persona
+- 🏢 **Company Qualification** - Score companies against your target segment
+- 🔎 **AI Prospecting** - Find new leads matching your ICP criteria
+- ✉️ **Email Sequences** - Generate personalized multi-step email content
 
 ---
 
@@ -150,6 +162,7 @@ Required API Keys:
 | Instantly | [app.instantly.ai/app/settings/integrations](https://app.instantly.ai/app/settings/integrations) | Email campaigns |
 | HeyReach | [app.heyreach.io](https://app.heyreach.io) → Settings → API | LinkedIn campaigns |
 | Firecrawl | [firecrawl.dev](https://firecrawl.dev/) | Web scraping |
+| Octave | [app.octavehq.com](https://app.octavehq.com) → Settings → API | Lead qualification & content |
 
 ### 4. Run Your First Analysis
 
@@ -177,7 +190,7 @@ Output:
 │ Analyzing your lead data... │
 ╰─────────────────────────────╯
 
-       Data Summary       
+       Data Summary
 ┌──────────────────┬─────┐
 │ Total Rows       │ 100 │
 │ Missing Emails   │ 45  │
@@ -205,22 +218,56 @@ Options:
 - `--skip-validation` - Skip email validation
 - `--skip-scraping` - Skip website scraping
 
-### Expand Your Audience (NEW!)
+### Expand Your Audience
 
 Find lookalike companies and people:
 
 ```bash
-# Find companies similar to your best customers
+# Find companies similar to your best customers (using Ocean.io)
 python -m src.main expand "stripe.com,shopify.com" --factor 20
 
 # Also find decision makers
 python -m src.main expand "stripe.com" --titles "CEO,VP Sales,CTO"
+
+# Use Octave Prospector instead
+python -m src.main expand "stripe.com" --use-octave --octave-agent agent_abc123 --factor 25
 ```
 
 Options:
 - `--factor`, `-f` - How many lookalikes per seed (default: 10)
 - `--find-people/--no-people` - Also find decision makers
 - `--titles`, `-t` - Job titles to target
+- `--use-octave` - Use Octave Prospector instead of Ocean.io
+- `--octave-agent` - Octave prospector agent ID (required with --use-octave)
+
+### Qualify Leads (Octave) 🆕
+
+Score leads against your target persona:
+
+```bash
+# Qualify leads using Octave
+python -m src.main qualify leads.csv --agent agent_abc123
+
+# Skip company qualification
+python -m src.main qualify leads.csv --agent agent_abc123 --skip-companies
+```
+
+Options:
+- `--agent`, `-a` - Octave qualification agent ID (required)
+- `--output`, `-o` - Custom output path
+- `--skip-companies` - Only qualify people, not companies
+
+### Generate Email Content (Octave) 🆕
+
+Create personalized email sequences:
+
+```bash
+# Generate email sequences for leads
+python -m src.main content leads.csv --agent agent_xyz789
+```
+
+Options:
+- `--agent`, `-a` - Octave sequence agent ID (required)
 
 ### Create a Campaign
 
@@ -274,14 +321,16 @@ cold-outbound-dream-team/
 │   │   ├── leadmagic_agent.py
 │   │   ├── lookalike_agent.py
 │   │   ├── instantly_agent.py
-│   │   ├── heyreach_agent.py   # NEW! LinkedIn outbound
-│   │   └── firecrawl_agent.py
+│   │   ├── heyreach_agent.py
+│   │   ├── firecrawl_agent.py
+│   │   └── octave_agent.py  # Lead intelligence & content
 │   ├── tools/               # API integrations
 │   │   ├── leadmagic/       # LeadMagic API tools
 │   │   ├── ocean/           # Ocean.io API tools
 │   │   ├── instantly/       # Instantly API tools
-│   │   ├── heyreach/        # HeyReach API tools (NEW!)
-│   │   └── firecrawl/       # Firecrawl API tools
+│   │   ├── heyreach/        # HeyReach API tools
+│   │   ├── firecrawl/       # Firecrawl API tools
+│   │   └── octave/          # Octave API tools
 │   ├── crews/               # CrewAI orchestration
 │   │   └── outbound_crew.py
 │   └── utils/               # Helper functions
@@ -354,6 +403,15 @@ cold-outbound-dream-team/
 - Discovers site structure
 - Gathers intelligence for personalization
 
+**Octave Agent** (GPT-4o-mini) 🆕
+> *"I'm your lead intelligence and content specialist. I qualify leads against your ICP, discover new prospects, and generate personalized email sequences that convert."*
+
+- Qualifies leads against target personas
+- Scores companies against target segments
+- Finds new prospects using AI prospecting
+- Generates personalized email sequences
+- Prioritizes leads by qualification score
+
 ### Workflow
 
 ```
@@ -378,6 +436,8 @@ cold-outbound-dream-team/
 | `INSTANTLY_API_KEY` | Yes | - | Instantly API key |
 | `HEYREACH_API_KEY` | Yes | - | HeyReach API key |
 | `FIRECRAWL_API_KEY` | Yes | - | Firecrawl API key |
+| `OCTAVE_API_KEY` | Yes | - | Octave API key |
+| `OCTAVE_AGENT_OID` | No | - | Default Octave agent ID |
 | `SUPERVISOR_MODEL` | No | `gpt-5.1` | Model for supervisor |
 | `AGENT_MODEL` | No | `gpt-4o-mini` | Model for specialists |
 | `VERBOSE` | No | `false` | Enable verbose logging |
@@ -397,6 +457,10 @@ This system uses paid APIs. Estimated costs per operation:
 | Lookalike Companies | Ocean.io | 1 | ~$0.02 |
 | Lookalike People | Ocean.io | 1 | ~$0.03 |
 | Website Scrape | Firecrawl | 1 | ~$0.01 |
+| Qualify Person | Octave | varies | Depends on agent |
+| Qualify Company | Octave | varies | Depends on agent |
+| Prospector | Octave | varies | Depends on agent |
+| Sequence Generation | Octave | varies | Depends on agent |
 
 💡 **Tip:** Use the `analyze` command first to estimate costs before running enrichment.
 
@@ -421,6 +485,7 @@ Contributions welcome! Please read our contributing guidelines.
 - [Instantly](https://instantly.ai/) - Cold email platform
 - [HeyReach](https://heyreach.io/) - LinkedIn automation platform
 - [Firecrawl](https://firecrawl.dev/) - Web scraping API
+- [Octave](https://octavehq.com/) - Lead qualification, prospecting & content
 - [OpenAI](https://openai.com/) - Large language models
 
 ---

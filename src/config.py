@@ -46,6 +46,14 @@ class Settings(BaseSettings):
         ...,
         description="HeyReach API key for LinkedIn outbound campaigns",
     )
+    octave_api_key: SecretStr = Field(
+        ...,
+        description="Octave API key for lead qualification, prospecting, and content",
+    )
+    octave_agent_oid: str | None = Field(
+        default=None,
+        description="Default Octave agent ID (oId) to use for operations",
+    )
 
     # Model Configuration (Optional)
     supervisor_model: str = Field(
@@ -88,13 +96,17 @@ class Settings(BaseSettings):
         default="https://api.heyreach.io/api/public",
         description="HeyReach API base URL",
     )
+    octave_base_url: str = Field(
+        default="https://app.octavehq.com/api/v2",
+        description="Octave API v2 base URL",
+    )
 
 
 @lru_cache
 def get_settings() -> Settings:
     """
     Get cached application settings.
-    
+
     Returns:
         Settings: Application settings instance
     """
